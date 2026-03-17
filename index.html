@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador de Vida</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      padding: 20px;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+    button {
+      padding: 10px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .missao {
+      background: #ddd;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Simulador de Vida 💸</h1>
+
+  <select id="objetivo">
+    <option value="">Escolha</option>
+    <option value="rico">Quero ficar rico</option>
+    <option value="zero">Quero sair do zero</option>
+  </select>
+
+  <button onclick="gerar()">Gerar Plano</button>
+
+  <div id="resultado"></div>
+</div>
+
+<script>
+function gerar() {
+  let objetivo = document.getElementById("objetivo").value;
+  let resultado = document.getElementById("resultado");
+  resultado.innerHTML = "";
+
+  let missoes = [];
+
+  if (objetivo === "rico") {
+    missoes = [
+      "Dia 1: Liste 3 formas de ganhar dinheiro",
+      "Dia 2: Venda algo simples",
+      "Dia 3: Reinvista o lucro",
+      "Dia 4: Divulgue no WhatsApp",
+      "Dia 5: Faça sua primeira venda online"
+    ];
+  } else if (objetivo === "zero") {
+    missoes = [
+      "Dia 1: Separe algo para vender",
+      "Dia 2: Ofereça para amigos",
+      "Dia 3: Poste no status",
+      "Dia 4: Junte R$10",
+      "Dia 5: Reinvista"
+    ];
+  }
+
+  missoes.forEach(m => {
+    let div = document.createElement("div");
+    div.className = "missao";
+    div.innerText = m;
+    resultado.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
